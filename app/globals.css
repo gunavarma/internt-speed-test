@@ -1,26 +1,171 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-primary-fast: #10b981;
+  --color-secondary-fast: #34d399;
+  --color-background-dark: #0a0a0c;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: "Inter", sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --tracking-tighter: -0.05em;
+  --tracking-tightest: -0.07em;
+
+  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
   }
 }
 
+:root {
+  --status-color: #10b981;
+  --status-glow: rgba(16, 185, 129, 0.5);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0a0a0c;
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(10, 40, 30, 0.4) 0%,
+    transparent 100%
+  );
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+  color: white;
+}
+
+/* Custom Utilities */
+@layer components {
+  .wave-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .wave {
+    position: absolute;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background-repeat: repeat-x;
+    transform-origin: center bottom;
+  }
+
+  .wave-1 {
+    bottom: -10%;
+    opacity: 0.12;
+    background: linear-gradient(to top, var(--status-color), transparent);
+    mask-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5,73.84-4.36,147.54,16.88,218.2,35.26,69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="black"/></svg>');
+  }
+
+  .gauge-container {
+    position: relative;
+    width: 520px;
+    height: 520px;
+    z-index: 20;
+  }
+
+  .gauge-svg {
+    transform: rotate(135deg);
+  }
+
+  .gauge-track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.03);
+    stroke-width: 12;
+    stroke-dasharray: 471;
+    stroke-dashoffset: 0;
+  }
+
+  .gauge-segments {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.07);
+    stroke-width: 12;
+    stroke-dasharray: 4 6;
+  }
+
+  .gauge-progress-main {
+    fill: none;
+    stroke: url(#technicalGradient);
+    stroke-width: 12;
+    stroke-dasharray: 471;
+    stroke-dashoffset: 140;
+    filter: drop-shadow(0 0 12px var(--status-glow));
+  }
+
+  .gauge-progress-outer {
+    fill: none;
+    stroke: var(--status-color);
+    stroke-width: 1.5;
+    opacity: 0.3;
+    stroke-dasharray: 520;
+    stroke-dashoffset: 160;
+  }
+
+  .needle-line {
+    transform-origin: 110px 110px;
+    transform: rotate(260deg);
+  }
+
+  .metallic-text {
+    background: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #e2e8f0 45%,
+      #94a3b8 55%,
+      #f8fafc 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.25));
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .isp-panel {
+    background: rgba(16, 185, 129, 0.02);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(16, 185, 129, 0.15);
+  }
+
+  .mesh-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 1;
+    opacity: 0.5;
+  }
+
+  .pulse-end {
+    fill: var(--status-color);
+    filter: blur(4px);
+    opacity: 0.8;
+  }
+
+  .inner-graph-area {
+    mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
+  }
+
+  .world-map-silhouette {
+    opacity: 0.15;
+    filter: brightness(0) invert(1);
+  }
 }
